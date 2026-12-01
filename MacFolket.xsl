@@ -54,6 +54,43 @@
 		</xsl:if>
 	</xsl:template>
 
+	<!-- Maps a single phonetic code character to the notation shown on the Folkets site.
+	     Uppercase vowels carry the stress. Mapping taken from the site's JavaScript:
+	     https://github.com/hashier/MacFolket/issues/7 -->
+	<xsl:template name="phonetic-char">
+		<xsl:param name="char"/>
+		<xsl:choose>
+			<xsl:when test="$char = '2'">²</xsl:when>
+			<xsl:when test="$char = '+'">_</xsl:when>
+			<xsl:when test="$char = '@'">ng</xsl:when>
+			<xsl:when test="$char = 'c'">tj</xsl:when>
+			<xsl:when test="$char = '$'">sj</xsl:when>
+			<xsl:when test="$char = 'A'">'a</xsl:when>
+			<xsl:when test="$char = 'E'">'e</xsl:when>
+			<xsl:when test="$char = 'I'">'i</xsl:when>
+			<xsl:when test="$char = 'O'">'o</xsl:when>
+			<xsl:when test="$char = 'U'">'u</xsl:when>
+			<xsl:when test="$char = 'Y'">'y</xsl:when>
+			<xsl:when test="$char = 'Å'">'å</xsl:when>
+			<xsl:when test="$char = 'Ä'">'ä</xsl:when>
+			<xsl:when test="$char = 'Ö'">'ö</xsl:when>
+			<xsl:otherwise><xsl:value-of select="$char"/></xsl:otherwise>
+		</xsl:choose>
+	</xsl:template>
+
+	<!-- Renders a phonetic value character by character, e.g. "²cU:go" → "²tj'u:go" -->
+	<xsl:template name="phonetic">
+		<xsl:param name="text"/>
+		<xsl:if test="$text != ''">
+			<xsl:call-template name="phonetic-char">
+				<xsl:with-param name="char" select="substring($text, 1, 1)"/>
+			</xsl:call-template>
+			<xsl:call-template name="phonetic">
+				<xsl:with-param name="text" select="substring($text, 2)"/>
+			</xsl:call-template>
+		</xsl:if>
+	</xsl:template>
+
 	<xsl:template match="/">
 
 		<d:dictionary xmlns="http://www.w3.org/1999/xhtml" xmlns:d="http://www.apple.com/DTDs/DictionaryService-1.0.rng">
@@ -165,7 +202,9 @@ https://developer.apple.com/library/mac/documentation/UserExperience/Conceptual/
 
 					<!-- Pronunciation -->
 					<xsl:if test="phonetic/@value">
-						<span d:priority="2">Pronunciation: <xsl:for-each select="phonetic">|<xsl:value-of select="@value"/>|<xsl:if test="not(position()=last())">, </xsl:if></xsl:for-each><br/></span>
+						<span d:priority="2">Pronunciation: <xsl:for-each select="phonetic">|<xsl:call-template name="phonetic">
+							<xsl:with-param name="text" select="@value"/>
+						</xsl:call-template>|<xsl:if test="not(position()=last())">, </xsl:if></xsl:for-each><br/></span>
 					</xsl:if>
 
 					<!-- Word class (word-level attribute, may be comma-separated e.g. "ab, jj") -->
