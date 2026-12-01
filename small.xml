@@ -3390,6 +3390,28 @@
 <example value="på grund härav saknas resurser"><translation value="resources are therefore lacking" />
 </example>
 </word>
+<!-- Test words for pronunciation notation -->
+<word class="nn" lang="sv" value="skjorta"><translation value="shirt" />
+<phonetic soundFile="skjorta.swf" value="²$O:r+ta el. 2$Or+t:a" />
+<paradigm><inflection value="skjortan" />
+<inflection value="skjortor" />
+</paradigm>
+<see type="saldo" value="skjorta||skjorta..1||skjorta..nn.1" />
+<compound value="bomullsskjorta"><translation value="cotton shirt" />
+</compound>
+<compound inflection="skjort|kragen" value="skjort|krage"><translation value="shirt collar" />
+</compound>
+<idiom value="kosta skjortan (&amp;quot;kosta väldigt mycket&amp;quot;)"><translation value="cost a packet (&amp;quot;cost very much&amp;quot;)" />
+</idiom>
+<definition value="ett tunnare klädesplagg med krage, ärmar och knäppning fram" />
+<url type="any" value="8/herr.swf" />
+</word>
+<word class="rg" lang="sv" value="tjugo"><translation value="twenty" />
+<phonetic soundFile="tjugo.swf" value="²cU:go" />
+<see type="saldo" value="tjugo||tjugo..1||tjugo..nl.1" />
+<definition value="20" />
+<url type="any" value="28/tid.swf" />
+</word>
 <!-- Test words for word class coverage -->
 <word class="article" lang="sv" value="den"><translation value="the, that" />
 <use value="vid adjektiv (+ substantiv)" />

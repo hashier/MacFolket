@@ -111,6 +111,21 @@ assert_in("ro, nn",    output, "eighth",          "Word class: ordningstal, subs
 assert_in("vb, nn",    output, "copy-and-paste",  "Word class: verb, substantiv")
 
 # ---------------------------------------------------------------------------
+# Pronunciation: Folkets codes rendered in the notation of the Folkets site
+# https://github.com/hashier/MacFolket/issues/7
+# ---------------------------------------------------------------------------
+print("\nPronunciation:")
+assert_in("$ + 2 O",   output, "skjorta",         "Pronunciation: |²sj'o:r_ta el. ²sj'or_t:a|")
+assert_in("c U",       output, "tjugo",           "Pronunciation: |²tj'u:go|")
+assert_in("@ I",       output, "AB Svensk Bilprovning", "Pronunciation: |sven:sk ²b'i:lpro:vning|")
+assert_in("A",         output, "aber",            "Pronunciation: |'a:ber|")
+assert_in("E",         output, "abbé",            "Pronunciation: |ab'e:|")
+assert_in("Y",         output, "akryl",           "Pronunciation: |akr'y:l|")
+assert_in("Å",         output, "a conto",         "Pronunciation: |ak'ån:to|")
+assert_in("Ä",         output, "härav",           "Pronunciation: |h'ä:ra:v|")
+assert_in("Ö",         output, "adjö",            "Pronunciation: |aj'ö:|")
+
+# ---------------------------------------------------------------------------
 # Summary
 # ---------------------------------------------------------------------------
 total = PASS + FAIL
