@@ -93,7 +93,7 @@ release:
 	@echo "Creating GitHub release v$(VERSION)"
 	gh release create v$(VERSION) $(PKG_NAME) $(ZIP_NAME) \
 		--title "MacFolket $(VERSION)" \
-		--notes "Swedish-English dictionary for macOS Dictionary.app"
+		--notes-file RELEASE_NOTES.md
 	@echo "Updating Homebrew tap"
 	@ZIP_SHA=$$(shasum -a 256 $(ZIP_NAME) | cut -d' ' -f1) && \
 		TMPDIR=$$(mktemp -d) && \
