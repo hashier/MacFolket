@@ -1,6 +1,1 @@
-- Bugfix: Pronunciation uses the notation of the Folkets site (fixes #7)
-- Feature: grammar, use, variants, see also/compare, antonyms
-- Feature: Alternative spellings (variants) are searchable
-- Feature: All word classes are shown, including combined ones ("adverb, adjektiv")
-- Style: Comments appear next to the headword, e.g. "härav (formellt)"
-- Bugfix: No trailing comma after synonyms and inflections
+- Bugfix: Links in the dictionary's about text work again (source code, Folkets data files)
