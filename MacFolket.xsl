@@ -313,10 +313,10 @@ https://developer.apple.com/library/mac/documentation/UserExperience/Conceptual/
 				</p>
 				<p>
 					<b>License:</b><br/>
-					The People's dictionary is free. Both the whole <a href="folkets_en_sv_public.xml">English-Swedish dictionary</a> and the <a href="folkets_sv_en_public.xml">Swedish-English dictionary</a> can be downloaded for use under the <a href="http://creativecommons.org/licenses/by-sa/2.5/">Distributed Creative Commons Attribution-Share Alike 2.5 Generic license</a>.
+					The People's dictionary is free. Both the whole <a href="http://folkets-lexikon.csc.kth.se/folkets/folkets_en_sv_public.xml">English-Swedish dictionary</a> and the <a href="http://folkets-lexikon.csc.kth.se/folkets/folkets_sv_en_public.xml">Swedish-English dictionary</a> can be downloaded for use under the <a href="http://creativecommons.org/licenses/by-sa/2.5/">Distributed Creative Commons Attribution-Share Alike 2.5 Generic license</a>.
 				</p>
 				<p>
-					The source code to build this dictionary can be found <a href="http://hashier.github.com/MacFolket/">here</a>.
+					The source code to build this dictionary can be found <a href="https://github.com/hashier/MacFolket">here</a>.
 				</p>
 				<p>
 					Christopher Loessl's homepage can be found under <a href="http://loessl.org">http://loessl.org</a>.
